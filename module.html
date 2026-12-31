@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>jsnerd · Module Learning</title>
+  <link rel="stylesheet" href="module.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="module-shell">
+    <!-- Top progress bar -->
+    <div class="playerProgressWrap">
+      <div id="module-progress-bar" class="playerProgressBar" style="width: 0%;"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="playerTopBar">
+      <a href="uix.html" id="player-close-btn" class="playerIconBtn" aria-label="Back to landing page">
+        <i class="fa-solid fa-chevron-left"></i>
+        <span>Back</span>
+      </a>
+      <span id="player-header-title" class="playerTitle">Module 01</span>
+      <span id="player-step-counter" class="playerCounter">1 / 5</span>
+    </header>
+
+    <!-- Main Content Stage -->
+    <main class="playerStage">
+      <div id="lesson-area" class="contentArea">
+        <h1 id="player-lesson-title">Title</h1>
+        <p id="player-lesson-topic" class="topicSubtitle">Variables &amp; Scope</p>
+
+        <div id="player-content-body" class="contentBody">
+          <p id="myC">Lesson description goes here.</p>
+        </div>
+
+        <!-- Copyable Terminal Example -->
+        <section id="example-box" class="exampleCard" aria-label="Terminal example">
+          <div class="exampleHeader">
+            <div class="exampleMeta">
+              <span class="exampleLabel">Terminal Example</span>
+              <span class="exampleCmd">node app.js</span>
+            </div>
+            <button id="copy-example-btn" class="exampleCopyBtn" type="button">
+              <i class="fa-regular fa-copy"></i>
+              <span>Copy</span>
+            </button>
+          </div>
+          <pre class="exampleCode"><code id="player-example-code"></code></pre>
+        </section>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="playerControls">
+        <button id="player-prev-btn" class="playerNavBtn" type="button">
+          <i class="fa-solid fa-chevron-left"></i>
+          <span>Previous</span>
+        </button>
+
+        <button id="player-next-btn" class="playerPrimaryBtn" type="button">
+          <span>Next</span>
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Fixed End-of-Module Question Overlay (~70% viewport) -->
+  <section id="question-panel" class="questionPanel is-hidden" aria-label="Module quiz">
+    <div class="qPanelTop">
+      <span class="qBadge">Level Check</span>
+      <span id="q-hint" class="qHint"></span>
+    </div>
+
+    <div class="qContentBox">
+      <h2 id="q-prompt" class="qPrompt"></h2>
+    </div>
+
+    <section id="q-form" class="qForm">
+      <input
+        id="q-input"
+        class="qInput"
+        type="text"
+        placeholder="Type your answer..."
+        autocomplete="off"
+      >
+      <button id="q-submit-btn" class="qSubmitBtn" type="">
+        Submit Answer
+      </button>
+    </section>
+
+    <div id="q-feedback-box" class="qFeedbackBox is-hidden" aria-live="polite">
+      <i id="q-feedback-icon" class="fa-solid fa-circle-check"></i>
+      <p id="q-feedback-text"></p>
+    </div>
+  </section>
+
+  <script src="module.js"></script>
+</body>
+</html>

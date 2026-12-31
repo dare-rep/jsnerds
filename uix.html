@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>jsnerd</title>
+  <link rel="stylesheet" href="uix.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+  <div class="wrapper">
+    <section class="homepage">
+      <header class="pageHeader">
+        <button class="logo" type="button">JSN</button>
+        <span class="jsnerds">javascript nerds</span>
+      </header>
+
+      <section id="welcome" class="welcome">
+        <h2 class="welcomeHeader">Welcome to jsn</h2>
+        <span class="msgWlc">
+          Welcome! Launched at the close of 2026, this space is dedicated to anyone ready to master JavaScript and build the web from the ground up. Let’s dive in.
+        </span>
+        <br />
+        <div class="collab-badge">
+          <span class="collab-names">Kami &times; Gemini</span>
+          <span class="collab-note">Built together—code, layout, and late-night debugging.</span>
+        </div>
+      </section>
+
+      <section id="images" class="interceptor" aria-label="JavaScript Sites and Games Showcase">
+        <div class="carousel-track">
+          <article class="carousel-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80" alt="Dark code editor showing JavaScript">
+            <span class="card-num">01 · Site</span>
+            <h3>MDN Web Docs</h3>
+            <p>Browser APIs, prototypes, and live reference specs.</p>
+          </article>
+          <article class="carousel-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=900&q=80" alt="Developer setup running web apps">
+            <span class="card-num">02 · Site</span>
+            <h3>YouTube Web Client</h3>
+            <p>Dynamic feeds, players, and client-side state updates.</p>
+          </article>
+          <article class="carousel-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80" alt="Hardware circuit board representing grid logic">
+            <span class="card-num">03 · Game</span>
+            <h3>2048</h3>
+            <p>Tile-merging logic, keyboard/swipe input, and CSS transitions.</p>
+          </article>
+          <article class="carousel-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=80" alt="Green terminal stream representing canvas arcade action">
+            <span class="card-num">04 · Game</span>
+            <h3>Hextris</h3>
+            <p>Canvas rotation, collision timing, and combo scoring.</p>
+          </article>
+          <article class="carousel-card">
+            <img class="card-img" src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=900&q=80" alt="Syntax highlighting for interactive playgrounds">
+            <span class="card-num">05 · Site</span>
+            <h3>CodePen</h3>
+            <p>Sandboxed live previews for HTML, CSS, and JS experiments.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="intro" class="interceptor">
+        <h2><i class="fa-solid fa-terminal"></i> The JavaScript Architecture</h2>
+        <p>
+          JavaScript is the execution engine of the modern web. Operating on a single-threaded event loop, it manages synchronous operations on the call stack while offloading asynchronous tasks—like timers, fetch requests, and UI updates—to Web APIs.
+        </p>
+        <p>
+          Mastering the language requires looking past syntax and understanding how state persists in memory through closures, how references behave, and how to avoid blocking the main rendering thread.
+        </p>
+      </section>
+
+      <section id="learningGoals" class="interceptor">
+        <h2><i class="fa-solid fa-bullseye"></i> Core Engineering Goals</h2>
+        <p>
+          Our objective is to build clean, predictable, and resilient applications. You will transition from writing ad-hoc scripts to designing scalable architectural patterns.
+        </p>
+        <ul class="goals-list">
+          <li><strong>Execution Flow:</strong> Trace synchronous and asynchronous evaluation without guessing.</li>
+          <li><strong>Memory Efficiency:</strong> Write clean code that avoids memory leaks and unexpected mutations.</li>
+          <li><strong>DOM Reactivity:</strong> Manipulate the document efficiently by minimizing reflows and repaints.</li>
+          <li><strong>Async Mastery:</strong> Chain networks and streams cleanly using async/await and error boundaries.</li>
+        </ul>
+      </section>
+
+      <section id="learningStruct" class="interceptor">
+        <h2><i class="fa-solid fa-route"></i> Curriculum Roadmap</h2>
+        <p>
+          We break down full-stack JavaScript mastery into 5 focused modules. Each stage reinforces the previous one, moving from bare metal syntax to production systems.
+        </p>
+        <div class="struct-cards">
+          <div class="struct-step">
+            <span class="step-num">01</span>
+            <h3>Syntax &amp; Scope</h3>
+            <p>Primitive types, reference handling, hoisting, and closures.</p>
+          </div>
+          <div class="struct-step">
+            <span class="step-num">02</span>
+            <h3>DOM &amp; Events</h3>
+            <p>Event delegation, selectors, state updates, and layout thrashing.</p>
+          </div>
+          <div class="struct-step">
+            <span class="step-num">03</span>
+            <h3>Async &amp; APIs</h3>
+            <p>Event loop mechanics, promises, fetch streams, and error handling.</p>
+          </div>
+          <div class="struct-step">
+            <span class="step-num">04</span>
+            <h3>Systems &amp; State</h3>
+            <p>Reactive UI patterns, local persistence, and state management.</p>
+          </div>
+          <div class="struct-step">
+            <span class="step-num">05</span>
+            <h3>Capstone Projects</h3>
+            <p>Building real-world apps with zero framework dependencies.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="channels" class="interceptor">
+        <h2><i class="fa-brands fa-youtube"></i> Recommended Channels</h2>
+        <p>
+          Supplement your hands-on coding with deep technical breakdowns from trusted educators who focus on core mechanics rather than surface tutorials.
+        </p>
+        <div class="channel-cards">
+          <div class="channel-item">
+            <h3>Bro Code</h3>
+            <p>Clear, direct fundamentals for variables, DOM, and clean syntax.</p>
+          </div>
+          <div class="channel-item">
+            <h3>Web Dev Simplified</h3>
+            <p>Under-the-hood breakdowns of JS behaviour and real-world UI patterns.</p>
+          </div>
+          <div class="channel-item">
+            <h3>Theo - t3.gg</h3>
+            <p>Architecture discussions, modern engineering paradigms, and ecosystem scale.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ctaBar">
+        <button id="start-module-btn" type="button" data-link='module.html'>Start Module</button>
+      </div>
+    </section>
+  </div>
+  <script src="uix.js"></script>
+</body>
+</html>

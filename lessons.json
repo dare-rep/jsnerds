@@ -1,0 +1,746 @@
+[
+  {
+    "level": 1,
+    "moduleName": "Module 01",
+    "title": "Introduction to JavaScript",
+    "topic": "Variables & Scope",
+    "items": [
+      {
+        "name": "var",
+        "description": "Function-scoped or globally-scoped declaration that can be redeclared and reassigned.",
+        "example": "var topic = \"JavaScript Basics\";\nvar topic = \"Advanced JS\";\nif (true) {\n  var blockVar = \"Leaks out of block\";\n}\nconsole.log(topic);\nconsole.log(blockVar);"
+      },
+      {
+        "name": "let",
+        "description": "Block-scoped declaration that can be reassigned, but not redeclared in the same scope.",
+        "example": "let count = 10;\ncount = 15;\nif (true) {\n  let blockScoped = \"Inside block only\";\n  console.log(blockScoped);\n}\nconsole.log(count);"
+      },
+      {
+        "name": "const",
+        "description": "Block-scoped constant binding that cannot be reassigned after initialization.",
+        "example": "const port = 3000;\nconst serverConfig = { host: \"localhost\" };\nserverConfig.host = \"127.0.0.1\";\nconsole.log(port, serverConfig.host);"
+      }
+    ],
+    "question": {
+      "id": "lvl-0-q1",
+      "prompt": "Which keyword declares a block-scoped variable that cannot be reassigned?",
+      "placeholder": "Type keyword (var, let, or const)",
+      "inputType": "text",
+      "answer": "const",
+      "acceptedAnswers": ["const"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with c.",
+      "feedbackCorrect": "Spot on — const locks the binding.",
+      "feedbackIncorrect": "Not quite. Check which keyword prevents reassignment."
+    }
+  },
+  {
+    "level": 2,
+    "moduleName": "Module 02",
+    "title": "Data Types & Values",
+    "topic": "Core Primitives",
+    "items": [
+      {
+        "name": "Strings",
+        "description": "Text values wrapped in quotes or backticks for template literals.",
+        "example": "const language = \"JavaScript\";\nconst version = \"ES6+\";\nconsole.log(\"Learning \" + language + \" \" + version);\nconsole.log(`Learning ${language} ${version}`);"
+      },
+      {
+        "name": "Numbers",
+        "description": "Numeric values covering integers, floats, and special values like NaN.",
+        "example": "const integer = 42;\nconst float = 3.14159;\nconsole.log(integer, float, typeof integer);\nconsole.log(0 / 0);"
+      },
+      {
+        "name": "Booleans",
+        "description": "Logical true/false values used for conditions and flags.",
+        "example": "const isReady = true;\nconst hasError = false;\nif (isReady && !hasError) {\n  console.log(\"System operational\");\n}"
+      }
+    ],
+    "question": {
+      "id": "lvl-1-q1",
+      "prompt": "What primitive type holds true or false?",
+      "placeholder": "Enter primitive type",
+      "inputType": "text",
+      "answer": "boolean",
+      "acceptedAnswers": ["boolean", "bool"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Named after George Boole.",
+      "feedbackCorrect": "Clean — boolean handles true/false flags.",
+      "feedbackIncorrect": "Try again — think logical true/false."
+    }
+  },
+  {
+    "level": 3,
+    "moduleName": "Module 03",
+    "title": "Equality & Coercion",
+    "topic": "Type Comparisons",
+    "items": [
+      { "name": "Loose Equality", "description": "Compares values after converting mismatched types.", "example": "console.log(\"5\" == 5);" },
+      { "name": "Strict Equality", "description": "Compares both value and type without coercion.", "example": "console.log(\"5\" === 5);" },
+      { "name": "Number.isNaN", "description": "Detects NaN reliably without forcing string-to-number conversion.", "example": "console.log(Number.isNaN(Number(\"htb\")));" }
+    ],
+    "question": {
+      "id": "lvl-2-q1",
+      "prompt": "Which operator checks both value and type?",
+      "placeholder": "Type operator",
+      "inputType": "text",
+      "answer": "===",
+      "acceptedAnswers": ["==="],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Three equals signs.",
+      "feedbackCorrect": "Exact match — === avoids coercion.",
+      "feedbackIncorrect": "Not quite — use strict equality."
+    }
+  },
+  {
+    "level": 4,
+    "moduleName": "Module 04",
+    "title": "Control Flow",
+    "topic": "Conditionals & Guards",
+    "items": [
+      { "name": "if / else", "description": "Branches execution based on truthy or falsy conditions.", "example": "if (port === 443) console.log(\"TLS\");" },
+      { "name": "Ternary", "description": "Compact conditional expression for inline assignments.", "example": "const mode = isAdmin ? \"root\" : \"user\";" },
+      { "name": "Nullish Coalescing", "description": "Falls back only when a value is null or undefined.", "example": "const timeout = cfg.timeout ?? 3000;" }
+    ],
+    "question": {
+      "id": "lvl-3-q1",
+      "prompt": "Which operator falls back only on null or undefined?",
+      "placeholder": "Type operator",
+      "inputType": "text",
+      "answer": "??",
+      "acceptedAnswers": ["??"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Two question marks.",
+      "feedbackCorrect": "Spot on — ?? ignores 0 and empty strings.",
+      "feedbackIncorrect": "Try again — two question marks."
+    }
+  },
+  {
+    "level": 5,
+    "moduleName": "Module 05",
+    "title": "Loops & Iteration",
+    "topic": "Traversing Sequences",
+    "items": [
+      { "name": "for Loop", "description": "Counter-based loop for index-controlled iteration.", "example": "for (let i = 0; i < 3; i++) console.log(i);" },
+      { "name": "for...of", "description": "Reads values directly from arrays and iterables.", "example": "for (const p of [22, 80, 443]) console.log(p);" },
+      { "name": "continue", "description": "Skips the remaining body of the current iteration.", "example": "for (const p of [21, 22]) { if (p === 21) continue; }" }
+    ],
+    "question": {
+      "id": "lvl-4-q1",
+      "prompt": "Which loop iterates directly over values of an array?",
+      "placeholder": "Type loop syntax",
+      "inputType": "text",
+      "answer": "for...of",
+      "acceptedAnswers": ["for...of", "for of"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Ends with of.",
+      "feedbackCorrect": "Clean — for...of pulls values directly.",
+      "feedbackIncorrect": "Not quite — think for...of."
+    }
+  },
+  {
+    "level": 6,
+    "moduleName": "Module 06",
+    "title": "Functions",
+    "topic": "Declarations & Arrows",
+    "items": [
+      { "name": "Function Declaration", "description": "Hoisted named functions reusable across their scope.", "example": "function ping(host) { return host; }" },
+      { "name": "Arrow Function", "description": "Concise syntax without its own this binding.", "example": "const add = (a, b) => a + b;" },
+      { "name": "Default Params", "description": "Sets fallback values when arguments are omitted.", "example": "const scan = (port = 80) => port;" }
+    ],
+    "question": {
+      "id": "lvl-5-q1",
+      "prompt": "What binding does an arrow function inherit lexically?",
+      "placeholder": "Type keyword",
+      "inputType": "text",
+      "answer": "this",
+      "acceptedAnswers": ["this"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "4 letters.",
+      "feedbackCorrect": "Right — arrow functions keep outer this.",
+      "feedbackIncorrect": "Try again — 4-letter context keyword."
+    }
+  },
+  {
+    "level": 7,
+    "moduleName": "Module 07",
+    "title": "Arrays",
+    "topic": "Transformations",
+    "items": [
+      { "name": "map", "description": "Creates a new array by transforming every element.", "example": "const ports = [80, 443].map((p) => `tcp/${p}`);" },
+      { "name": "filter", "description": "Keeps only elements that satisfy a predicate.", "example": "const high = [21, 80, 8080].filter((p) => p >= 80);" },
+      { "name": "includes", "description": "Returns true if a target value exists in the array.", "example": "console.log([22, 80].includes(22));" }
+    ],
+    "question": {
+      "id": "lvl-6-q1",
+      "prompt": "Which array method returns a filtered subset of elements?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "filter",
+      "acceptedAnswers": ["filter"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with f.",
+      "feedbackCorrect": "Solid — filter keeps matching items.",
+      "feedbackIncorrect": "Not quite — check the method name."
+    }
+  },
+  {
+    "level": 8,
+    "moduleName": "Module 08",
+    "title": "Objects",
+    "topic": "Key-Value Records",
+    "items": [
+      { "name": "Dot Access", "description": "Reads properties with known identifier names.", "example": "const target = { ip: \"10.10.10.1\" };\nconsole.log(target.ip);" },
+      { "name": "Computed Keys", "description": "Assigns dynamic property names with brackets.", "example": "const k = \"port\";\nconst obj = { [k]: 22 };" },
+      { "name": "Object.keys", "description": "Returns an array of own enumerable keys.", "example": "console.log(Object.keys({ a: 1, b: 2 }));" }
+    ],
+    "question": {
+      "id": "lvl-7-q1",
+      "prompt": "Which static method returns an object's own key names?",
+      "placeholder": "Type Object.* method",
+      "inputType": "text",
+      "answer": "Object.keys",
+      "acceptedAnswers": ["Object.keys", "object.keys"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Object.keys",
+      "feedbackCorrect": "Spot on — Object.keys lists the keys.",
+      "feedbackIncorrect": "Try again — Object.keys."
+    }
+  },
+  {
+    "level": 9,
+    "moduleName": "Module 09",
+    "title": "Destructuring & Spread",
+    "topic": "Packing & Unpacking",
+    "items": [
+      { "name": "Object Destructuring", "description": "Pulls fields into local variables in one line.", "example": "const { level } = { level: 9 };" },
+      { "name": "Array Destructuring", "description": "Extracts positional values by index.", "example": "const [first, second] = [10, 20];" },
+      { "name": "Spread Syntax", "description": "Copies or merges shallow objects and arrays.", "example": "const next = { ...base, active: true };" }
+    ],
+    "question": {
+      "id": "lvl-8-q1",
+      "prompt": "Which token represents spread/rest syntax?",
+      "placeholder": "Type syntax",
+      "inputType": "text",
+      "answer": "...",
+      "acceptedAnswers": ["..."],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Three dots.",
+      "feedbackCorrect": "Correct — ... spreads or collects values.",
+      "feedbackIncorrect": "Not quite — three dots."
+    }
+  },
+  {
+    "level": 10,
+    "moduleName": "Module 10",
+    "title": "Template Literals",
+    "topic": "String Interpolation",
+    "items": [
+      { "name": "Backticks", "description": "Defines template strings that support interpolation.", "example": "const msg = `Host: ${host}`;" },
+      { "name": "Multiline", "description": "Preserves newlines without escape sequences.", "example": "const cmd = `nmap -sV\n10.10.10.5`;" },
+      { "name": "Expressions", "description": "Evaluates any JS expression inside ${}.", "example": "console.log(`Next: ${lvl + 1}`);" }
+    ],
+    "question": {
+      "id": "lvl-9-q1",
+      "prompt": "Which character wraps template literals?",
+      "placeholder": "Type name or character",
+      "inputType": "text",
+      "answer": "backticks",
+      "acceptedAnswers": ["backticks", "backtick", "`"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Accent mark next to 1.",
+      "feedbackCorrect": "Nice — backticks enable ${}.",
+      "feedbackIncorrect": "Try again — backticks."
+    }
+  },
+  {
+    "level": 11,
+    "moduleName": "Module 11",
+    "title": "Closures",
+    "topic": "Lexical Environment",
+    "items": [
+      { "name": "Captured Scope", "description": "Inner functions retain outer variables after return.", "example": "function counter() { let n = 0; return () => ++n; }" },
+      { "name": "Encapsulation", "description": "Hides mutable state from external callers.", "example": "const next = counter();\nconsole.log(next());" },
+      { "name": "Factories", "description": "Generates tailored predicate or validator functions.", "example": "const minPort = (min) => (p) => p >= min;" }
+    ],
+    "question": {
+      "id": "lvl-10-q1",
+      "prompt": "What concept lets a function remember variables from its birth scope?",
+      "placeholder": "Type concept",
+      "inputType": "text",
+      "answer": "closure",
+      "acceptedAnswers": ["closure", "closures"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with cl.",
+      "feedbackCorrect": "Spot on — closures keep lexical bindings.",
+      "feedbackIncorrect": "Not quite — closure."
+    }
+  },
+  {
+    "level": 12,
+    "moduleName": "Module 12",
+    "title": "Higher-Order Functions",
+    "topic": "Callbacks & Composition",
+    "items": [
+      { "name": "Callbacks", "description": "Functions passed as arguments to be invoked later.", "example": "[1, 2].forEach((x) => console.log(x));" },
+      { "name": "Returning Functions", "description": "Functions that construct and return new handlers.", "example": "const wrap = (fn) => (...args) => fn(...args);" },
+      { "name": "Chaining", "description": "Composes readable data pipelines.", "example": "const out = [1, 2, 3].filter((n) => n > 1).map((n) => n * 2);" }
+    ],
+    "question": {
+      "id": "lvl-11-q1",
+      "prompt": "What term describes a function passed into another function?",
+      "placeholder": "Type term",
+      "inputType": "text",
+      "answer": "callback",
+      "acceptedAnswers": ["callback", "callbacks"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "8 letters.",
+      "feedbackCorrect": "Clean — callbacks defer execution.",
+      "feedbackIncorrect": "Try again — callback."
+    }
+  },
+  {
+    "level": 13,
+    "moduleName": "Module 13",
+    "title": "Error Handling",
+    "topic": "Exceptions & Recovery",
+    "items": [
+      { "name": "try / catch", "description": "Intercepts runtime errors before crashing the flow.", "example": "try { JSON.parse(raw); } catch (e) { console.log(e.message); }" },
+      { "name": "throw", "description": "Raises an Error instance on invalid input.", "example": "if (!url) throw new Error(\"Missing URL\");" },
+      { "name": "finally", "description": "Runs cleanup code regardless of success or failure.", "example": "try { run(); } finally { cleanup(); }" }
+    ],
+    "question": {
+      "id": "lvl-12-q1",
+      "prompt": "Which block always runs whether an error occurred or not?",
+      "placeholder": "Type keyword",
+      "inputType": "text",
+      "answer": "finally",
+      "acceptedAnswers": ["finally"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "7 letters.",
+      "feedbackCorrect": "Right — finally always executes.",
+      "feedbackIncorrect": "Not quite — finally."
+    }
+  },
+  {
+    "level": 14,
+    "moduleName": "Module 14",
+    "title": "JSON",
+    "topic": "Serialization",
+    "items": [
+      { "name": "JSON.stringify", "description": "Serializes objects or arrays into JSON text.", "example": "const text = JSON.stringify({ level: 14 });" },
+      { "name": "JSON.parse", "description": "Deserializes JSON text back into JS values.", "example": "const data = JSON.parse('{\"level\":14}');" },
+      { "name": "Safe Parsing", "description": "Wrap JSON.parse in try/catch for untrusted payloads.", "example": "const safe = (s) => { try { return JSON.parse(s); } catch { return null; } };" }
+    ],
+    "question": {
+      "id": "lvl-13-q1",
+      "prompt": "Which method converts a JSON string into a JS object?",
+      "placeholder": "Type JSON.* method",
+      "inputType": "text",
+      "answer": "JSON.parse",
+      "acceptedAnswers": ["JSON.parse", "json.parse"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "JSON.parse",
+      "feedbackCorrect": "Spot on — JSON.parse decodes JSON.",
+      "feedbackIncorrect": "Try again — JSON.parse."
+    }
+  },
+  {
+    "level": 15,
+    "moduleName": "Module 15",
+    "title": "Web Storage",
+    "topic": "localStorage",
+    "items": [
+      { "name": "setItem", "description": "Stores a string value under a key.", "example": "localStorage.setItem(\"level\", JSON.stringify({ level: 15 }));" },
+      { "name": "getItem", "description": "Reads a stored string or returns null.", "example": "const raw = localStorage.getItem(\"level\");" },
+      { "name": "removeItem", "description": "Deletes a single key from storage.", "example": "localStorage.removeItem(\"level\");" }
+    ],
+    "question": {
+      "id": "lvl-14-q1",
+      "prompt": "Which browser storage persists across reloads and restarts?",
+      "placeholder": "Type storage API",
+      "inputType": "text",
+      "answer": "localStorage",
+      "acceptedAnswers": ["localStorage", "localstorage"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with local.",
+      "feedbackCorrect": "Clean — localStorage persists across sessions.",
+      "feedbackIncorrect": "Not quite — localStorage."
+    }
+  },
+  {
+    "level": 16,
+    "moduleName": "Module 16",
+    "title": "DOM Selection",
+    "topic": "Querying Nodes",
+    "items": [
+      { "name": "getElementById", "description": "Finds an element quickly by exact id.", "example": "const panel = document.getElementById(\"question-panel\");" },
+      { "name": "querySelector", "description": "Finds the first match for any CSS selector.", "example": "const code = document.querySelector(\"#player-example-code\");" },
+      { "name": "querySelectorAll", "description": "Returns a NodeList of all matching elements.", "example": "const btns = document.querySelectorAll(\"button\");" }
+    ],
+    "question": {
+      "id": "lvl-15-q1",
+      "prompt": "Which method selects the first element matching a CSS selector?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "querySelector",
+      "acceptedAnswers": ["querySelector", "queryselector"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "document.querySelector",
+      "feedbackCorrect": "Spot on — querySelector uses CSS syntax.",
+      "feedbackIncorrect": "Try again — querySelector."
+    }
+  },
+  {
+    "level": 17,
+    "moduleName": "Module 17",
+    "title": "DOM Updates",
+    "topic": "Classes & Text",
+    "items": [
+      { "name": "classList", "description": "Adds, removes, or toggles CSS classes cleanly.", "example": "panel.classList.add(\"is-hidden\");" },
+      { "name": "textContent", "description": "Sets plain text safely without HTML parsing.", "example": "el.textContent = \"Safe output\";" },
+      { "name": "classList.contains", "description": "Checks whether an element currently has a class.", "example": "const hidden = panel.classList.contains(\"is-hidden\");" }
+    ],
+    "question": {
+      "id": "lvl-16-q1",
+      "prompt": "Which property safely sets plain text without HTML injection?",
+      "placeholder": "Type property name",
+      "inputType": "text",
+      "answer": "textContent",
+      "acceptedAnswers": ["textContent", "textcontent"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "textContent",
+      "feedbackCorrect": "Clean — textContent avoids XSS.",
+      "feedbackIncorrect": "Not quite — textContent."
+    }
+  },
+  {
+    "level": 18,
+    "moduleName": "Module 18",
+    "title": "Event Listeners",
+    "topic": "User Interactions",
+    "items": [
+      { "name": "addEventListener", "description": "Subscribes a handler to DOM events like click or keydown.", "example": "btn.addEventListener(\"click\", () => console.log(\"go\"));" },
+      { "name": "preventDefault", "description": "Cancels default browser actions such as form reloads.", "example": "form.addEventListener(\"submit\", (e) => e.preventDefault());" },
+      { "name": "Keyboard Events", "description": "Inspect e.key for shortcuts like Enter.", "example": "input.addEventListener(\"keydown\", (e) => { if (e.key === \"Enter\") submit(); });" }
+    ],
+    "question": {
+      "id": "lvl-17-q1",
+      "prompt": "Which event method stops default browser behavior?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "preventDefault",
+      "acceptedAnswers": ["preventDefault", "preventdefault"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "e.preventDefault()",
+      "feedbackCorrect": "Right — preventDefault cancels native actions.",
+      "feedbackIncorrect": "Try again — preventDefault."
+    }
+  },
+  {
+    "level": 19,
+    "moduleName": "Module 19",
+    "title": "Event Delegation",
+    "topic": "Bubbling & Targets",
+    "items": [
+      { "name": "Bubbling", "description": "Events propagate upward from child to parent nodes.", "example": "stage.addEventListener(\"click\", (e) => console.log(e.target));" },
+      { "name": "closest", "description": "Finds the nearest ancestor matching a selector.", "example": "const card = e.target.closest(\".exampleCard\");" },
+      { "name": "data-* Attributes", "description": "Stores lightweight metadata read via dataset.", "example": "el.dataset.lvl = \"19\";" }
+    ],
+    "question": {
+      "id": "lvl-18-q1",
+      "prompt": "Which DOM method finds the nearest matching ancestor?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "closest",
+      "acceptedAnswers": ["closest"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "7 letters.",
+      "feedbackCorrect": "Spot on — closest walks up the tree.",
+      "feedbackIncorrect": "Not quite — closest."
+    }
+  },
+  {
+    "level": 20,
+    "moduleName": "Module 20",
+    "title": "Timers",
+    "topic": "Delayed Execution",
+    "items": [
+      { "name": "setTimeout", "description": "Schedules a callback after a delay in milliseconds.", "example": "setTimeout(() => location.reload(), 500);" },
+      { "name": "clearTimeout", "description": "Cancels a scheduled timeout using its ID.", "example": "const id = setTimeout(() => {}, 1000);\nclearTimeout(id);" },
+      { "name": "setInterval", "description": "Repeats a callback on a fixed interval.", "example": "const id = setInterval(() => tick(), 1000);" }
+    ],
+    "question": {
+      "id": "lvl-19-q1",
+      "prompt": "Which function runs a callback once after a delay?",
+      "placeholder": "Type function name",
+      "inputType": "text",
+      "answer": "setTimeout",
+      "acceptedAnswers": ["setTimeout", "settimeout"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "setTimeout",
+      "feedbackCorrect": "Clean — setTimeout schedules one run.",
+      "feedbackIncorrect": "Try again — setTimeout."
+    }
+  },
+  {
+    "level": 21,
+    "moduleName": "Module 21",
+    "title": "Promises",
+    "topic": "Async Primitives",
+    "items": [
+      { "name": "Promise.resolve", "description": "Creates an already-fulfilled Promise.", "example": "const p = Promise.resolve(\"ok\");" },
+      { "name": "then / catch", "description": "Attaches fulfillment and rejection handlers.", "example": "fetch(\"/api\").then((r) => r.json()).catch(console.error);" },
+      { "name": "Promise.all", "description": "Waits for multiple Promises to fulfill together.", "example": "await Promise.all([loadA(), loadB()]);" }
+    ],
+    "question": {
+      "id": "lvl-20-q1",
+      "prompt": "What state does a Promise enter when it succeeds?",
+      "placeholder": "Type state",
+      "inputType": "text",
+      "answer": "fulfilled",
+      "acceptedAnswers": ["fulfilled", "resolved"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with f.",
+      "feedbackCorrect": "Right — fulfilled means resolved.",
+      "feedbackIncorrect": "Not quite — fulfilled."
+    }
+  },
+  {
+    "level": 22,
+    "moduleName": "Module 22",
+    "title": "async / await",
+    "topic": "Sequential Async",
+    "items": [
+      { "name": "async Function", "description": "Declares a function that returns a Promise.", "example": "async function getData() { return 22; }" },
+      { "name": "await", "description": "Suspends execution inside async until settled.", "example": "const res = await fetch(\"http://127.0.0.1:3000/level?lvl=22\");" },
+      { "name": "Error Catching", "description": "Pairs naturally with try/catch blocks.", "example": "try { await getData(); } catch (err) { console.log(err); }" }
+    ],
+    "question": {
+      "id": "lvl-21-q1",
+      "prompt": "Which keyword waits for a Promise inside an async function?",
+      "placeholder": "Type keyword",
+      "inputType": "text",
+      "answer": "await",
+      "acceptedAnswers": ["await"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "5 letters.",
+      "feedbackCorrect": "Spot on — await unwraps the Promise.",
+      "feedbackIncorrect": "Try again — await."
+    }
+  },
+  {
+    "level": 23,
+    "moduleName": "Module 23",
+    "title": "Fetch API",
+    "topic": "HTTP Requests",
+    "items": [
+      { "name": "GET Request", "description": "Requests JSON resources from an endpoint.", "example": "const res = await fetch(\"http://127.0.0.1:3000/level?lvl=23\");" },
+      { "name": "response.ok", "description": "True when HTTP status is in the 200-299 range.", "example": "if (!res.ok) throw new Error(res.status);" },
+      { "name": "response.json()", "description": "Reads and parses the response body as JSON.", "example": "const body = await res.json();" }
+    ],
+    "question": {
+      "id": "lvl-22-q1",
+      "prompt": "Which boolean on a Fetch Response indicates 2xx success?",
+      "placeholder": "Type property",
+      "inputType": "text",
+      "answer": "ok",
+      "acceptedAnswers": ["ok", "response.ok"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "2 letters.",
+      "feedbackCorrect": "Clean — response.ok checks status.",
+      "feedbackIncorrect": "Not quite — ok."
+    }
+  },
+  {
+    "level": 24,
+    "moduleName": "Module 24",
+    "title": "URL & Query Params",
+    "topic": "Routing State",
+    "items": [
+      { "name": "URLSearchParams", "description": "Reads query values like ?lvl= safely.", "example": "const lvl = new URLSearchParams(location.search).get(\"lvl\");" },
+      { "name": "URL Object", "description": "Manipulates searchParams without string hacks.", "example": "const u = new URL(location.href);\nu.searchParams.set(\"lvl\", \"24\");" },
+      { "name": "replaceState", "description": "Updates the address bar without reloading.", "example": "history.replaceState({}, \"\", u.toString());" }
+    ],
+    "question": {
+      "id": "lvl-23-q1",
+      "prompt": "Which built-in class parses URL query strings?",
+      "placeholder": "Type class name",
+      "inputType": "text",
+      "answer": "URLSearchParams",
+      "acceptedAnswers": ["URLSearchParams", "urlsearchparams"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "URLSearchParams",
+      "feedbackCorrect": "Spot on — URLSearchParams handles ?key=val.",
+      "feedbackIncorrect": "Try again — URLSearchParams."
+    }
+  },
+  {
+    "level": 25,
+    "moduleName": "Module 25",
+    "title": "ES Modules",
+    "topic": "Code Organization",
+    "items": [
+      { "name": "export", "description": "Exposes functions or constants from a file.", "example": "export const maskIp = (ip) => ip.replace(/\\d+$/, \"x\");" },
+      { "name": "import", "description": "Brings exported bindings into another module.", "example": "import { maskIp } from \"./net.js\";" },
+      { "name": "export default", "description": "Defines a primary export for a module.", "example": "export default function init() {}" }
+    ],
+    "question": {
+      "id": "lvl-24-q1",
+      "prompt": "Which keyword exposes a binding from an ES module?",
+      "placeholder": "Type keyword",
+      "inputType": "text",
+      "answer": "export",
+      "acceptedAnswers": ["export"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "6 letters.",
+      "feedbackCorrect": "Right — export shares module bindings.",
+      "feedbackIncorrect": "Not quite — export."
+    }
+  },
+  {
+    "level": 26,
+    "moduleName": "Module 26",
+    "title": "Map & Set",
+    "topic": "Collections",
+    "items": [
+      { "name": "Set", "description": "Stores unique values with fast membership checks.", "example": "const unique = [...new Set([80, 443, 80])];" },
+      { "name": "Map", "description": "Maps arbitrary keys to values.", "example": "const ports = new Map([[\"ssh\", 22]]);" },
+      { "name": "has()", "description": "Checks whether a key or value exists.", "example": "console.log(ports.has(\"ssh\"));" }
+    ],
+    "question": {
+      "id": "lvl-25-q1",
+      "prompt": "Which collection automatically deduplicates values?",
+      "placeholder": "Type collection name",
+      "inputType": "text",
+      "answer": "Set",
+      "acceptedAnswers": ["Set", "set"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "3 letters.",
+      "feedbackCorrect": "Clean — Set keeps unique values.",
+      "feedbackIncorrect": "Try again — Set."
+    }
+  },
+  {
+    "level": 27,
+    "moduleName": "Module 27",
+    "title": "Regular Expressions",
+    "topic": "Pattern Matching",
+    "items": [
+      { "name": "test()", "description": "Returns true or false if a string matches.", "example": "console.log(/^\\d+$/.test(\"3000\"));" },
+      { "name": "Flags", "description": "Use i for case-insensitive matching.", "example": "console.log(/htb/i.test(\"HTB\"));" },
+      { "name": "replace()", "description": "Substitutes matched substrings.", "example": "const clean = \"lvl=01\".replace(/\\D/g, \"\");" }
+    ],
+    "question": {
+      "id": "lvl-26-q1",
+      "prompt": "Which RegExp method returns a boolean match result?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "test",
+      "acceptedAnswers": ["test"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "4 letters.",
+      "feedbackCorrect": "Spot on — regex.test returns boolean.",
+      "feedbackIncorrect": "Not quite — test."
+    }
+  },
+  {
+    "level": 28,
+    "moduleName": "Module 28",
+    "title": "Clipboard API",
+    "topic": "Copy Actions",
+    "items": [
+      { "name": "writeText", "description": "Copies plain text asynchronously to the clipboard.", "example": "await navigator.clipboard.writeText(\"nmap -sV 10.10.10.1\");" },
+      { "name": "Guard Check", "description": "Verify navigator.clipboard exists before calling.", "example": "if (navigator.clipboard) await navigator.clipboard.writeText(\"id\");" },
+      { "name": "UI Feedback", "description": "Swap button text briefly to confirm copy.", "example": "btn.textContent = \"Copied!\";" }
+    ],
+    "question": {
+      "id": "lvl-27-q1",
+      "prompt": "Which Clipboard method writes text to the clipboard?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "writeText",
+      "acceptedAnswers": ["writeText", "writetext"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "writeText",
+      "feedbackCorrect": "Clean — writeText copies strings.",
+      "feedbackIncorrect": "Try again — writeText."
+    }
+  },
+  {
+    "level": 29,
+    "moduleName": "Module 29",
+    "title": "Defensive Input",
+    "topic": "Sanitization",
+    "items": [
+      { "name": "trim()", "description": "Strips leading and trailing whitespace.", "example": "const val = input.value.trim();" },
+      { "name": "toLowerCase()", "description": "Normalizes casing for forgiving answer checks.", "example": "const norm = val.toLowerCase();" },
+      { "name": "Allowlists", "description": "Match against explicit acceptedAnswers arrays.", "example": "const ok = accepted.includes(norm);" }
+    ],
+    "question": {
+      "id": "lvl-28-q1",
+      "prompt": "Which string method removes leading and trailing spaces?",
+      "placeholder": "Type method name",
+      "inputType": "text",
+      "answer": "trim",
+      "acceptedAnswers": ["trim"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "4 letters.",
+      "feedbackCorrect": "Right — trim cleans edge whitespace.",
+      "feedbackIncorrect": "Not quite — trim."
+    }
+  },
+  {
+    "level": 30,
+    "moduleName": "Module 30",
+    "title": "Module Player Capstone",
+    "topic": "State & Visibility",
+    "items": [
+      { "name": "End Detection", "description": "Show the quiz once loop reaches body.items.length - 1.", "example": "const atEnd = loop >= body.items.length - 1;" },
+      { "name": "Overlay Toggle", "description": "Use classList with is-hidden over fixed quiz panel.", "example": "quest.classList.remove(\"is-hidden\");" },
+      { "name": "Level Sync", "description": "Persist next level in localStorage and reload.", "example": "localStorage.setItem(\"level\", JSON.stringify({ level: 30 }));" }
+    ],
+    "question": {
+      "id": "lvl-29-q1",
+      "prompt": "Which CSS class hides the quiz overlay in your player?",
+      "placeholder": "Type class name",
+      "inputType": "text",
+      "answer": "is-hidden",
+      "acceptedAnswers": ["is-hidden"],
+      "caseSensitive": false,
+      "trim": true,
+      "hint": "Starts with is-.",
+      "feedbackCorrect": "Complete — is-hidden toggles the overlay.",
+      "feedbackIncorrect": "Not quite — is-hidden."
+    }
+  }
+]

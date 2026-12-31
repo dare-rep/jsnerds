@@ -1,0 +1,372 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0b111e;
+  color: #e6edf3;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.module-shell {
+  width: 100%;
+  max-width: 640px;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #0b111e;
+}
+
+/* Top Progress Bar */
+.playerProgressWrap {
+  width: 100%;
+  height: 4px;
+  background: #141d2b;
+  flex-shrink: 0;
+}
+
+.playerProgressBar {
+  height: 100%;
+  background: #9fef00;
+  transition: width 0.25s ease;
+}
+
+/* Header */
+.playerTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+}
+
+.playerTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.playerCounter {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #9fef00;
+}
+
+.playerIconBtn {
+  background: transparent;
+  border: none;
+  color: #9fb0c4;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 6px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.playerIconBtn:hover {
+  color: #9fef00;
+}
+
+/* Main Content Stage */
+.playerStage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px 36px;
+  gap: 24px;
+}
+
+.contentArea {
+  flex: 1;
+  min-height: 70dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  max-width: 68ch;
+}
+
+#player-lesson-title {
+  color: #ffffff;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.topicSubtitle {
+  color: #9fef00;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.contentBody {
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Copyable Terminal Example Card */
+.exampleCard {
+  background: #141d2b;
+  border: 1px solid rgba(159, 239, 0, 0.25);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.exampleHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #0e1522;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.exampleMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.exampleLabel {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9fef00;
+}
+
+.exampleCmd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.76rem;
+  color: #8b9bb4;
+}
+
+.exampleCopyBtn {
+  background: rgba(159, 239, 0, 0.1);
+  border: 1px solid rgba(159, 239, 0, 0.35);
+  color: #9fef00;
+  border-radius: 8px;
+  padding: 5px 11px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.exampleCopyBtn:hover {
+  background: #9fef00;
+  color: #0b111e;
+}
+
+.exampleCode {
+  padding: 16px;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #e6edf3;
+  white-space: pre;
+  user-select: all;
+}
+
+/* Fixed End-of-Module Question Overlay (~70% viewport) */
+.questionPanel {
+  position: fixed;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 592px;
+  height: 70dvh;
+  max-height: 70dvh;
+  overflow-y: auto;
+  z-index: 999;
+  background: #141d2b;
+  border: 1px solid rgba(159, 239, 0, 0.35);
+  border-radius: 24px;
+  padding: 28px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+}
+
+.qPanelTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.qBadge {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9fef00;
+}
+
+.qHint {
+  font-size: 0.85rem;
+  color: #8b9bb4;
+}
+
+.qContentBox {
+  background: #0b111e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 22px 18px;
+}
+
+.qPrompt {
+  color: #ffffff;
+  font-size: clamp(1.2rem, 3.5vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.qForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qInput {
+  width: 100%;
+  background: #0b111e;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.qInput:focus {
+  border-color: #9fef00;
+}
+
+.qSubmitBtn {
+  width: 100%;
+  background: #9fef00;
+  color: #0b111e;
+  border: none;
+  border-radius: 999px;
+  padding: 15px 20px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.qSubmitBtn:active {
+  transform: scale(0.98);
+}
+
+.qFeedbackBox {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+}
+
+.qFeedbackBox.is-correct {
+  background: rgba(159, 239, 0, 0.1);
+  border-color: rgba(159, 239, 0, 0.4);
+  color: #9fef00;
+}
+
+.qFeedbackBox.is-error {
+  background: rgba(248, 113, 113, 0.1);
+  border-color: rgba(248, 113, 113, 0.4);
+  color: #f87171;
+}
+
+/* Bottom Navigation Controls */
+.playerControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.playerNavBtn {
+  background: #141d2b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e6edf3;
+  border-radius: 999px;
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.playerNavBtn:hover {
+  border-color: rgba(159, 239, 0, 0.45);
+  color: #9fef00;
+}
+
+.playerPrimaryBtn {
+  background: #9fef00;
+  border: none;
+  color: #0b111e;
+  border-radius: 999px;
+  padding: 16px 20px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* Desktop framing */
+@media (min-width: 768px) {
+  body {
+    align-items: center;
+    padding: 32px;
+  }
+
+  .module-shell {
+    min-height: 760px;
+    border-radius: 32px;
+    overflow: hidden;
+    box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+}
+
+/* Placed at the end so classList.add("is-hidden") always overrides display: flex */
+.is-hidden {
+  display: none;
+}
