@@ -1,3 +1,5 @@
+const API_BASE = 'https://jsnerds-1.onrender.com';
+
 const progress = document.getElementById('module-progress-bar');
 const m_title = document.getElementById('player-header-title');
 const p_counter = document.getElementById('player-step-counter');
@@ -78,7 +80,10 @@ async function getData() {
   try {
     currentLevel = syncQueryWithLocalStorage();
 
-    const response = await fetch(`http://127.0.0.1:3000/level?lvl=${currentLevel}`);
+    const response = await fetch(`${API_BASE}/level?lvl=${currentLevel}`);
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
     const body = await response.json();
 
     totalModules = Number(body.len) || 1;
