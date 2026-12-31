@@ -3,26 +3,39 @@ import express from 'express';
 import cors from 'cors';
 
 const app = express();
-app.use(cors())
-app.use(express.json())
+app.use(cors());
+app.use(express.json());
 
-app.get('/level' , (req,res) =>{
-  
-try{
-  const level = req.query.lvl;
-  const struct = JSON.parse(fs.readFileSync('lessons.json' , 'utf8'));
-  console.log(struct[0].level)
-   const matchedLevel = struct.find(lvl => lvl.level === Number(level));
-   console.log(matchedLevel)
-   if(!matchedLevel) throw new Error('not found');
-   matchedLevel.len = struct.length;
-   res.json(matchedLevel)
-}catch(err){
-  console.log(err)
-}
+// Root route so visiting the main URL returns a response instead of "Cannot GET /"
+app.get('/', (req, res) => {
+  res.json({
+    status: 'ok',
+    message: 'Lessons API is running',
+    endpoints: ['/level?lvl=1']
+  });
+});
 
-})
+app.get('/level', (req, res) => {
+  try {
+    const level = req.query.lvl;
+    const struct = JSON.parse(fs.readFileSync('lessons.json', 'utf8'));
+    const matchedLevel = struct.find((lvl) => lvl.level === Number(level));
 
-app.listen(3000, () =>{
-  console.log('server is listening on 3000')
-})
+    if (!matchedLevel) {
+      return res.status(404).json({ error: 'Level not found' });
+    }
+
+    res.json({
+      ...matchedLevel,
+      len: struct.length
+    });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to load lessons' });
+  }
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`server is listening on ${PORT}`);
+});
